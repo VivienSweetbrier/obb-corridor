@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obb-corridor"
+version = "0.1.0"
+description = "OBB Corridor — Sovereign African Intelligence (AI) & Offline-First Co-op Infrastructure for The Gambia, Senegambia, and the Diaspora"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "AGPL-3.0-or-later"}
+authors = [
+    {name = "Christopher Vivian Duguay & One Big Backend Contributors"}
+]
+keywords = [
+    "african-intelligence",
+    "gambia",
+    "senegambia",
+    "one-big-backend",
+    "agplv3",
+    "offline-first",
+    "ohada",
+    "syscohada",
+    "islamic-finance",
+    "osusu",
+    "x-road",
+    "co-op"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+web = ["flask>=3.0", "gunicorn>=21.2"]
+ollama = ["httpx>=0.27"]
+
+[project.scripts]
+obb-corridor = "obb_corridor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

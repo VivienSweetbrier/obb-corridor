@@ -1,0 +1,38 @@
+# Node 0 & Node 2 Security / Sovereign Hygiene (.gitignore)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.obb_secrets.json
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Local databases & runtime state (never push tenant data)
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Node / Edge Worker build artifacts
+node_modules/
+.wrangler/
+.astro/
+.next/
+
+# Large binaries & archives
+*.exe
+*.zip
+*.tar.gz
+*.mp4
+*.webm

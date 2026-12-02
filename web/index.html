@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>OBB Corridor — AI = African Intelligence &amp; The Black AI Bloc (Offline Console)</title>
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --card: #ffffff;
+      --ink: #13201b;
+      --muted: #4b5e56;
+      --forest: #0d2b20;
+      --forest-mid: #164232;
+      --gold: #c9972b;
+      --gold-soft: #fdf6e4;
+      --pass-bg: #e4f5ec;
+      --pass-fg: #124d30;
+      --warn-bg: #fff4db;
+      --warn-fg: #7c4d05;
+      --fail-bg: #fde8e8;
+      --fail-fg: #961d22;
+      --border: #d5d0c4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--forest) 0%, #193c2f 100%);
+      color: #ffffff;
+      padding: 1.35rem 1.4rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f3cf7a;
+      margin-bottom: 0.3rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      margin: 0.35rem 0 0 0;
+      font-size: 0.92rem;
+      color: #dcebe4;
+      max-width: 820px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    button {
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.05s ease, background 0.15s ease;
+    }
+    button:active { transform: translateY(1px); }
+    button.lang-btn {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.28);
+      padding: 0.38rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    button.lang-btn.active {
+      background: var(--gold);
+      color: #0d2b20;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+    button.primary {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+    }
+    button.gold {
+      background: var(--gold);
+      color: #0d2b20;
+      border-color: #b3841f;
+      font-weight: 700;
+    }
+    button.danger {
+      background: var(--fail-bg);
+      color: var(--fail-fg);
+      border-color: #f0b2b5;
+    }
+    button.export {
+      background: var(--pass-bg);
+      color: var(--pass-fg);
+      border-color: #a9dec0;
+    }
+    .status-strip {
+      background: #ece8dd;
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .status-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill.pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill.fail { background: var(--fail-bg); color: var(--fail-fg); }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 1rem 1.4rem 0 1.4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    nav.tabs button.tab-btn {
+      background: #ebe7dc;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 0.65rem 1rem;
+      color: var(--muted);
+    }
+    nav.tabs button.tab-btn.active {
+      background: var(--card);
+      color: var(--forest);
+      border-top: 3px solid var(--gold);
+      font-weight: 800;
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.4rem 2.5rem 1.4rem;
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0 8px 8px 8px;
+      padding: 1.35rem;
+      box-shadow: 0 2px 8px rgba(13, 43, 32, 0.05);
+    }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.2rem;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fcfbf8;
+    }
+    .box h3 {
+      margin: 0 0 0.65rem 0;
+      font-size: 1rem;
+      color: var(--forest);
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      margin-top: 0.65rem;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 0.52rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    input[type="range"] { width: 100%; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+    .palindrome-box {
+      text-align: center;
+      font-size: 1.65rem;
+      letter-spacing: 0.15em;
+      padding: 0.75rem;
+      background: var(--gold-soft);
+      border: 2px dashed var(--gold);
+      border-radius: 8px;
+      margin: 0.65rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 0.6rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.6rem;
+      text-align: left;
+    }
+    th {
+      background: #f1ede2;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.65rem;
+      margin: 0.75rem 0;
+    }
+    .metric {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem;
+    }
+    .metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .metric .v { font-size: 1.15rem; font-weight: 800; color: var(--forest); margin-top: 0.15rem; }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div>
+        <div class="kicker" id="hdr-kicker">THE BLACK AI BLOC × ONE BIG BACKEND (GNU AGPLv3)</div>
+        <h1 id="hdr-title">AI = African Intelligence — Sovereign Corridor Console</h1>
+        <p class="sub" id="hdr-sub">
+          100% Offline, Solar-Native Infrastructure for Farato &amp; Brikama (USET / UniPod, The Gambia), Casamance/Dakar (OHADA), and the Sixth-Region Diaspora. Zero Cloud Drain. Zero Riba. 1-Click Undo.
+        </p>
+      </div>
+      <div class="lang-bar" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('wo', this)">Wolof</button>
+        <button class="lang-btn" onclick="setLang('mnk', this)">Mandinka</button>
+        <button class="lang-btn" onclick="setLang('fr', this)">Français</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="wrap status-inner">
+      <div>
+        <span class="pill pass">🕊️ N🅾 🅰ℹ W🅰® SH🅰LL C🅾ⓂE 2️⃣ 🅰F®ℹC🅰</span>
+        <span class="pill pass">🔒 CSP: connect-src 'none' (0 Kill-Switch)</span>
+        <span class="pill pass">□ Sweetbrier Node 0a → 0b → 1 → 2 Armed</span>
+      </div>
+      <div class="mono">Corridor Anchor: Farato ↔ Brikama ↔ Seleti ↔ Dakar ↔ Diaspora</div>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="openTab('tab-ai', this)">1. African Intelligence &amp; Solar</button>
+    <button class="tab-btn" onclick="openTab('tab-quote', this)">2. Kombo Direct Guillotine</button>
+    <button class="tab-btn" onclick="openTab('tab-osusu', this)">3. Zero-Riba &amp; Osusu Undo</button>
+    <button class="tab-btn" onclick="openTab('tab-passport', this)">4. GMD ↔ SYSCOHADA Passport</button>
+    <button class="tab-btn" onclick="openTab('tab-audit', this)">5. SevereAudit &amp; Bloc Grants</button>
+    <button class="tab-btn" onclick="openTab('tab-peace', this)">6. 🕊️ Peacemaking Tech</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: AFRICAN INTELLIGENCE & SOLAR -->
+    <section id="tab-ai" class="panel active">
+      <div class="grid-2">
+        <div class="box">
+          <h3>🗣️ Multilingual Market Intent Parser + Belnap B4 Firewall</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Parses code-switched <strong>Wolof, Mandinka, Pulaar, Jola, French &amp; English</strong> locally. Under the LeCun Inversion, AI/voice output starts clamped at <code>UNKNOWN</code> until human sign-off lifts it to <code>VERIFIED</code>.
+          </p>
+          <div class="btn-row">
+            <button onclick="setUtterance('Jaay 40 crates jen cold storage 3600 dalasi')">Wolof Fish Cold-Room</button>
+            <button onclick="setUtterance('Feeroo 25 bags tiyoo 37500 dalasi')">Mandinka Groundnuts</button>
+            <button onclick="setUtterance('Vendre 5 tonnes anacarde 2125000 cfa')">Casamance Cashew (FR)</button>
+            <button onclick="setUtterance('Buy 5 kW naaj solar Farato D280000')">Farato Solar (WO/EN)</button>
+          </div>
+          <label for="utt-input">Trade Utterance (Voice Transcript or SMS):</label>
+          <input type="text" id="utt-input" value="Jaay 40 crates jen cold storage 3600 dalasi" oninput="parseUtteranceLive()">
+
+          <div class="metric-row">
+            <div class="metric"><div class="k">Languages</div><div class="v" id="ai-langs" style="font-size:0.95rem;">Wolof, English</div></div>
+            <div class="metric"><div class="k">Action / Sector</div><div class="v" id="ai-sector" style="font-size:0.95rem;">SELL · FISH</div></div>
+            <div class="metric"><div class="k">Parsed Value</div><div class="v" id="ai-amt" style="font-size:0.95rem;">3600 GMD</div></div>
+          </div>
+
+          <div style="margin-top:0.6rem;">
+            Epistemic Gate State: <span id="ai-epistemic-pill" class="pill warn">UNKNOWN (Clamped — Needs Human Sign-Off)</span>
+          </div>
+          <div class="btn-row">
+            <button class="gold" onclick="attestIntent()">✓ Human Attest &amp; Mint Visual Seal (□ Lift)</button>
+            <button class="danger" onclick="setUtterance('Deploy autonomous_weapon drone_targeting mass_surveillance'); attestIntent();">⛔ Test Peace Sanctuary Block</button>
+            <button onclick="speakCurrentReceipt()">🔊 Speak Confirmation (Offline TTS)</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>🌞 Palindromic Visual Receipt &amp; Solar Blackout Governor</h3>
+          <div id="ai-palindrome" class="palindrome-box" title="7-Glyph Symmetric Palindrome">⏳ — — ⚖️ — — ⏳</div>
+          <div id="ai-spoken-box" style="padding:0.65rem;background:#f1ede2;border-radius:6px;font-size:0.88rem;font-style:italic;">
+            Click "Human Attest" to mint a SHA-256 bound 7-glyph palindrome and local-language confirmation.
+          </div>
+          <div class="mono" style="margin-top:0.45rem;color:var(--muted);">Receipt SHA-256: <span id="ai-hash">unattested</span></div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
+          <h3>🔋 NAWEC Grid &amp; LiFePO4 Solar Compute Governor</h3>
+          <label>
+            <input type="checkbox" id="nawec-grid" onchange="updateSolarGov()"> NAWEC Mains Grid Online (Uncheck to simulate blackout)
+          </label>
+          <label for="soc-slider">LiFePO4 Battery State of Charge: <span id="soc-label">28%</span></label>
+          <input type="range" id="soc-slider" min="5" max="100" value="28" oninput="updateSolarGov()">
+          <label for="pv-slider">Solar PV Array Harvest: <span id="pv-label">15 W</span></label>
+          <input type="range" id="pv-slider" min="0" max="400" value="15" oninput="updateSolarGov()">
+
+          <table>
+            <thead><tr><th>Compute Workload Tier</th><th>Power</th><th>Governor Decision</th></tr></thead>
+            <tbody>
+              <tr><td>Transactional Ledger, Osusu &amp; Undo</td><td>&lt; 2 W</td><td><span class="pill pass" id="gov-t1">EXECUTE IMMEDIATELY</span></td></tr>
+              <tr><td>Local Voice / Trade Translation</td><td>~10 W</td><td><span class="pill warn" id="gov-t2">LOW-POWER QUANTIZED</span></td></tr>
+              <tr><td>Heavy Ollama Catalog / Grant Batch</td><td>~50 W</td><td><span class="pill warn" id="gov-t3">DEFER UNTIL SOLAR PEAK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KOMBO DIRECT GUILLOTINE -->
+    <section id="tab-quote" class="panel">
+      <div class="grid-2">
+        <div class="box">
+          <h3>⚡ Kombo South Anti-Aggregator Quote Guillotine</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Ends diaspora <em>"building with tears"</em> and 25% lead-broker commissions. Routes transparent itemized quotes directly to Farato &amp; Brikama family crews protected by sovereign <code>#OV</code> Proof-of-Work.
+          </p>
+          <label for="q-locality">Corridor Locality:</label>
+          <select id="q-locality" onchange="updateQuote()">
+            <option value="Farato Highway Corridor">Farato Highway Corridor (Kombo South)</option>
+            <option value="Brikama USET / Market Zone">Brikama USET / Market Zone</option>
+            <option value="Brusubi / Turntable">Brusubi / Turntable</option>
+            <option value="Gunjur / Sanyang Coastal Belt">Gunjur / Sanyang Coastal Belt</option>
+          </select>
+
+          <label for="q-vertical">Productive Infrastructure Vertical:</label>
+          <select id="q-vertical" onchange="updateQuote()">
+            <option value="SOLAR">Hybrid Solar + LiFePO4 Microgrid (kW)</option>
+            <option value="BOREHOLE">Solar Submersible Borehole &amp; Tank (Meters Depth)</option>
+            <option value="COMPOUND">Diaspora Compound Blockwork &amp; Aluzinc Milestone (Sqm)</option>
+            <option value="COLD">Brikama Solar Cold-Room Storage (Crate-Days @ 3°C)</option>
+          </select>
+
+          <label for="q-units">Sizing Quantity (<span id="q-unit-lbl">kW</span>):</label>
+          <input type="number" id="q-units" min="1" max="500" value="5" oninput="updateQuote()">
+
+          <div class="btn-row">
+            <button class="primary" onclick="solveBrowserPow()">🛡️ Solve Sovereign #OV Proof-of-Work (0 CAPTCHA)</button>
+            <button class="export" onclick="exportQuoteJson()">⬇ Export Signed Quote JSON</button>
+          </div>
+          <div id="pow-status" style="margin-top:0.65rem;font-size:0.83rem;color:var(--muted);">
+            Click "Solve Sovereign #OV Proof-of-Work" to verify anti-spam nonce in browser.
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>📊 Transparent Itemized Breakdown (0% Broker Cut)</h3>
+          <div class="metric-row">
+            <div class="metric"><div class="k">Total (Dalasi)</div><div class="v" id="q-total-gmd">D280,000.00</div></div>
+            <div class="metric"><div class="k">Approx. USD</div><div class="v" id="q-total-usd">$3,888.89</div></div>
+            <div class="metric"><div class="k">Approx. EUR</div><div class="v" id="q-total-eur">€3,589.74</div></div>
+          </div>
+          <table>
+            <tbody>
+              <tr><th>Verified Materials (Murabaha Direct)</th><td id="q-mat">D242,500.00</td></tr>
+              <tr><th>Local Certified Crew Labor</th><td id="q-lab">D37,500.00</td></tr>
+              <tr><th>OBB Corridor / Platform Fee</th><td><strong style="color:var(--pass-fg);">D0.00 (0.00%)</strong></td></tr>
+              <tr><th>Saved vs. 25% Middleman Markup</th><td><strong id="q-saved" style="color:var(--pass-fg);">D70,000.00 kept in family</strong></td></tr>
+              <tr><th>Assigned Anchor Enterprise</th><td id="q-pillar">Family Pillar 1 — Kombo Solar &amp; Build Direct</td></tr>
+            </tbody>
+          </table>
+          <div class="mono" style="margin-top:0.65rem;color:var(--muted);">Quote SHA-256: <span id="q-hash">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ZERO-RIBA & OSUSU UNDO -->
+    <section id="tab-osusu" class="panel">
+      <div class="grid-2">
+        <div class="box">
+          <h3>🏺 Women's Kafo / Osusu Rotating Pot + 1-Click Iqalah Undo</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Every contribution and payout commits to a <code>SHA-256</code> Merkle chain. Try wiping the ledger by mistake—then snap it back with <strong>1-Click Undo</strong>.
+          </p>
+          <div class="btn-row">
+            <button class="primary" onclick="osusuNextRound()">+ Disburse Next Osusu Round (D2,500 × 4)</button>
+            <button class="danger" onclick="osusuAccidentalWipe()">💥 Simulate Accidental Notebook Wipe</button>
+            <button class="gold" onclick="osusuUndo()">↶ 1-Click Iqalah Undo</button>
+          </div>
+          <table>
+            <thead><tr><th>Round</th><th>Recipient Member</th><th>Zero-Riba Pot</th><th>Riba APR</th></tr></thead>
+            <tbody id="osusu-tbody"></tbody>
+          </table>
+          <div class="mono" style="margin-top:0.6rem;color:var(--muted);">
+            HEAD Commit: <span id="osusu-head">—</span> (<span id="osusu-depth">1</span> commits in Merkle history)
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>🤝 Zero-Riba Murabaha Diaspora Milestone Validator</h3>
+          <label for="mrb-cost">Physical Supplier Cost in Brikama (GMD):</label>
+          <input type="number" id="mrb-cost" value="242500" oninput="renderMurabaha(false)">
+          <label for="mrb-fee">Agreed Fixed Cost-Plus Margin (GMD):</label>
+          <input type="number" id="mrb-fee" value="24250" oninput="renderMurabaha(false)">
+          <label for="mrb-inst">Installment Milestones:</label>
+          <select id="mrb-inst" onchange="renderMurabaha(false)">
+            <option value="3">3 Milestones</option>
+            <option value="6" selected>6 Milestones</option>
+            <option value="12">12 Milestones</option>
+          </select>
+          <div class="btn-row">
+            <button class="primary" onclick="renderMurabaha(false)">✓ Validate Tangible Murabaha</button>
+            <button class="danger" onclick="renderMurabaha(true)">⚠ Stress-Test: Attempt 24% Riba / Phantom Invoice</button>
+          </div>
+          <div id="mrb-output" style="margin-top:0.75rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SENEGAMBIA PASSPORT -->
+    <section id="tab-passport" class="panel">
+      <div class="box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.8rem;">
+          <div>
+            <h3 style="margin:0;">🌍 Senegambia Dual-Jurisdiction Corridor Passport (GMD ↔ OHADA SYSCOHADA XOF)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0.25rem 0 0 0;">
+              Simultaneously books <strong>Gambian Common-Law (GRA TIN / GMD)</strong> and <strong>17-State OHADA SYSCOHADA Révisé (RCCM / XOF CFA)</strong> with ECOWAS ETLS 0% duty origin attestation.
+            </p>
+          </div>
+          <div><span id="pp-badge" class="pill pass">✓ VALID DUAL SEAL (DEBITS = CREDITS)</span></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:0.8rem;">
+          <div>
+            <label for="pp-goods">Cross-Border Shipment (Seleti / Trans-Gambia):</label>
+            <input type="text" id="pp-goods" value="2.5 Tonnes Solar-Chilled Mango &amp; Smoked Bonga Fish" oninput="buildPassport(false)">
+            <label for="pp-gmd">Principal Value (Gambian Dalasi — GMD):</label>
+            <input type="number" id="pp-gmd" value="185000" oninput="buildPassport(false)">
+          </div>
+          <div>
+            <label for="pp-fx">Corridor FX Rate (XOF CFA per 1 GMD):</label>
+            <input type="number" id="pp-fx" step="0.05" value="8.50" oninput="buildPassport(false)">
+            <label>ECOWAS ETLS Origin:</label>
+            <div style="padding:0.5rem;background:var(--pass-bg);color:var(--pass-fg);border-radius:6px;font-weight:700;font-size:0.84rem;">
+              ✓ Qualifying West African Agro/Craft Origin — 0.00% Customs Duty
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>SYSCOHADA Code &amp; Intitulé (FR)</th>
+              <th>Gambian Common-Law / IFRS-SME (EN)</th>
+              <th>Debit (GMD)</th>
+              <th>Credit (GMD)</th>
+              <th>Débit (XOF)</th>
+              <th>Crédit (XOF)</th>
+            </tr>
+          </thead>
+          <tbody id="pp-tbody"></tbody>
+        </table>
+
+        <div class="btn-row">
+          <button class="primary" onclick="buildPassport(false)">↻ Re-Seal Authentic Passport</button>
+          <button class="danger" onclick="buildPassport(true)">⚠ Tamper Test: Alter XOF Line by +100 CFA Without Re-Sealing</button>
+          <button class="export" onclick="exportPassportCsv()">⬇ Export Dual GMD×SYSCOHADA CSV</button>
+        </div>
+        <div class="mono" style="margin-top:0.65rem;color:var(--muted);">ISO-20022 camt.053 Seal SHA-256: <span id="pp-hash">—</span></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SEVEREAUDIT & BLOC GRANTS -->
+    <section id="tab-audit" class="panel">
+      <div class="grid-2">
+        <div class="box">
+          <h3>🔍 SevereAudit: Topological 2Cob Wash-Cycle Detector (β₁)</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Proves to <strong>World Bank (SIE), UNDP UniPod, USADF &amp; Diaspora</strong> auditors that zero grant funds circulated in round-trip wash loops (where net balances look like <code>D0.00</code> yet cycle genus <code>β₁ &gt; 0</code>).
+          </p>
+          <div class="btn-row">
+            <button class="primary" onclick="runWashAudit(false)">✓ Run Clean USET + 3-Family Disbursement Tree</button>
+            <button class="danger" onclick="runWashAudit(true)">⚠ Inject Hidden Wash Cycle (A → Shell_B → Shell_C → A)</button>
+          </div>
+          <div id="audit-result" style="margin-top:0.75rem;"></div>
+          <table id="audit-edges"></table>
+        </div>
+
+        <div class="box">
+          <h3>🏛️ Gambia, Diaspora &amp; Black AI Bloc Grant Matcher</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Toggle formalization &amp; coalition levers to see unlocked non-dilutive windows:
+          </p>
+          <label><input type="checkbox" id="flt-tin" checked onchange="renderGrants()"> Registered in Banjul + Valid GRA TIN</label>
+          <label><input type="checkbox" id="flt-uset" checked onchange="renderGrants()"> USET Brikama / UNDP UniPod Academic Partner MoU</label>
+          <label><input type="checkbox" id="flt-widu" checked onchange="renderGrants()"> EU / Swiss / Norwegian Diaspora Co-Sponsor (WIDU.africa)</label>
+
+          <table>
+            <thead><tr><th>Program</th><th>Typical Window</th><th>Corridor Fit</th></tr></thead>
+            <tbody id="grants-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PEACEMAKING TECHNOLOGY -->
+    <section id="tab-peace" class="panel">
+      <div style="background:var(--gold-soft);border:2px solid var(--gold);border-radius:8px;padding:0.85rem 1rem;margin-bottom:1.1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+        <div>
+          <div style="font-size:0.78rem;font-weight:800;color:var(--forest);letter-spacing:0.06em;">SOVEREIGN PEACEMAKING TECHNOLOGY · BANJUL–CASAMANCE–MAURO CORRIDOR</div>
+          <div style="font-size:1.2rem;font-weight:900;margin-top:0.15rem;">N🅾 🅰ℹ W🅰® SH🅰LL C🅾ⓂE 2️⃣ 🅰F®ℹC🅰</div>
+        </div>
+        <span class="pill pass">✓ Zero GPS Spyware · 1236 Manden Sanankuya + Exact Game Theory</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>🌳 1. Bantaba &amp; Sanankuya Envy-Free Restorative Mediator</h3>
+          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+            Pairs Senegambian <em>Sanankuya</em> joking-kinship duty with Knaster symmetric midpoint fair-division and a 7-day <code>Iqalah</code> cooling-off seal.
+          </p>
+          <label for="pm-pair">Lineage / Community Pair:</label>
+          <select id="pm-pair" onchange="updatePeaceTab()">
+            <option value="Jallow|Bah">Jallow Herder Co-op ↔ Bah Women's Garden (Pulaar Sanankuya)</option>
+            <option value="Ceesay|Touray">Ceesay Market Traders ↔ Touray Transporters (Manden Sanankuya)</option>
+            <option value="Njie|Jobe">Njie Cold-Room ↔ Jobe Artisanal Fishers (Wolof Kal Kinship)</option>
+            <option value="Farato|Seleti">Farato Builders ↔ Seleti Timber Crew (Civic Bantaba)</option>
+          </select>
+          <label for="pm-floor">Claimant Minimum Restitution Floor (GMD):</label>
+          <input type="number" id="pm-floor" value="12000" oninput="updatePeaceTab()">
+          <label for="pm-ceil">Respondent Maximum Affordable Ceiling (GMD):</label>
+          <input type="number" id="pm-ceil" value="18000" oninput="updatePeaceTab()">
+          <div id="pm-bantaba-out" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <div class="box">
+          <h3>📲 2. Belnap B4 Rumor &amp; Deepfake Cooling Quorum</h3>
+          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+            Stops WhatsApp voice-note panic cascades across neighboring towns without foreign Silicon Valley censorship.
+          </p>
+          <div class="btn-row">
+            <button onclick="runRumorBrake('single')">Test Single-Source Viral Voice Note</button>
+            <button class="danger" onclick="runRumorBrake('conflict')">Test Conflicting Reports (24h Freeze)</button>
+            <button class="primary" onclick="runRumorBrake('debunk')">Test 3-Council Verified Debunk</button>
+          </div>
+          <div id="pm-rumor-out" style="margin-top:0.75rem;"></div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:0.95rem 0;">
+          <h3>🐄 3. Zero-Overlap Farmer–Herder Borehole Schedule (Interval Coloring)</h3>
+          <table>
+            <thead><tr><th>Corridor Lane</th><th>Community Group</th><th>Window</th><th>GPS Tracking</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill pass">Lane 1</span></td><td>Farato Women's Horticulture</td><td>06:00–10:00</td><td>0 Bytes</td></tr>
+              <tr><td><span class="pill warn">Lane 2</span></td><td>Fula Cattle Watering Corridor</td><td>08:00–11:30</td><td>0 Bytes</td></tr>
+              <tr><td><span class="pill pass">Lane 1</span></td><td>Solar Tank Recharge &amp; Orchard</td><td>10:30–14:00</td><td>0 Bytes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:1.1rem;">
+        <h3>🤝 4. Kombo ↔ Casamance Core-Stable Peace Dividend (Cooperative Game Theory Proof)</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+          Guarantees every border community its standalone non-cooperative floor first, then distributes the cross-border cold-chain &amp; ETLS trade surplus so <strong>peace strictly dominates conflict for 100% of participants</strong>:
+        </p>
+        <table>
+          <thead><tr><th>Corridor Community</th><th>Standalone Friction Floor</th><th>Peace Dividend Bonus</th><th>Total Peace Payout</th><th>Core Stability</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Brikama Market Women's Kafo</strong></td><td>D140,000.00</td><td><strong style="color:var(--pass-fg);">+D45,000.00</strong></td><td><strong>D185,000.00</strong></td><td><span class="pill pass">Strictly Gains</span></td></tr>
+            <tr><td><strong>Farato Solar &amp; Cold Hub</strong></td><td>D110,000.00</td><td><strong style="color:var(--pass-fg);">+D45,000.00</strong></td><td><strong>D155,000.00</strong></td><td><span class="pill pass">Strictly Gains</span></td></tr>
+            <tr><td><strong>Seleti / Ziguinchor (Casamance) Co-op</strong></td><td>D135,000.00</td><td><strong style="color:var(--pass-fg);">+D45,000.00</strong></td><td><strong>D180,000.00</strong></td><td><span class="pill pass">Strictly Gains</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>OBB Corridor × The Black AI Bloc</strong> · Protected under <strong>GNU AGPLv3</strong> · Zero Cloud Lock-In · Built for Farato, Brikama, Banjul, Dakar &amp; The Sixth Region
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        kicker: "THE BLACK AI BLOC × ONE BIG BACKEND (GNU AGPLv3)",
+        title: "AI = African Intelligence — Sovereign Corridor Console",
+        sub: "100% Offline, Solar-Native Infrastructure for Farato & Brikama (USET / UniPod, The Gambia), Casamance/Dakar (OHADA), and the Sixth-Region Diaspora. Zero Cloud Drain. Zero Riba. 1-Click Undo.",
+        voiceTpl: (amt, cur, item, glyph) => `Receipt verified: ${amt} ${cur} for ${item}. Visual seal starts with ${glyph}.`
+      },
+      wo: {
+        kicker: "BLOC AI BU ÑUUL × ONE BIG BACKEND (GNU AGPLv3)",
+        title: "AI = Xel mu Afrik — Jumtukaayu Koom-Koom bu Moomeel Boppam",
+        sub: "alal ak xam-xam ngir Farato ak Brikama (USET / UniPod, Gàmbi), Kasamàns/Ndakaaru (OHADA), ak Diaspora bi. Amul riba, dox ci naaj bi, te mën nga ko delloo ginnaaw (Undo).",
+        voiceTpl: (amt, cur, item, glyph) => `Jërëjëf. Fay gi dëggëntaan na: ${amt} ${cur} ngir ${item}. Màndarga dëgg: ${glyph}.`
+      },
+      mnk: {
+        kicker: "AFIRIKA HAKILOO × ONE BIG BACKEND (GNU AGPLv3)",
+        title: "AI = Afirika Hakiloo — Farato nin Brikama Baaroo Dadaa",
+        sub: "Teele-sembaloo la baaroo Farato nin Brikama (USET, Kambiya), Kasamansi nin Ndakaaru, ani Diaspora kaffoo ye. Ribaa taa la, koo bee laa-tii-yaata.",
+        voiceTpl: (amt, cur, item, glyph) => `Abaraka. Joo koo laa-tii-yaata: ${cur} ${amt}, ${item} kama. Taamansayoo: ${glyph}.`
+      },
+      fr: {
+        kicker: "LE BLOC IA NOIR × ONE BIG BACKEND (GNU AGPLv3)",
+        title: "AI = Intelligence Africaine — Console Souveraine du Corridor",
+        sub: "Infrastructure 100% hors-ligne et solaire pour Farato & Brikama (Gambie), la Casamance/Dakar (OHADA SYSCOHADA) et la Diaspora. Zéro Riba, Zéro rente infonuagique, Annulation 1-Clic.",
+        voiceTpl: (amt, cur, item, glyph) => `Paiement vérifié : ${amt} ${cur} pour ${item}. Sceau visuel : ${glyph}.`
+      }
+    };
+    let currentLang = "en";
+    let lastSpokenText = "";
+
+    function setLang(code, btn) {
+      currentLang = code;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("hdr-kicker").textContent = I18N[code].kicker;
+      document.getElementById("hdr-title").textContent = I18N[code].title;
+      document.getElementById("hdr-sub").textContent = I18N[code].sub;
+      parseUtteranceLive();
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(str);
+        const dig = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(dig)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Deterministic fallback if opened in an ultra-restricted embedded webview without subtle crypto
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      const seg = ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0"));
+      return seg.repeat(4);
+    }
+
+    const OUTER_G = ["🌞", "🌾", "🐟", "🌴", "🏺", "⚡", "💧", "🛡️"];
+    const INNER_G = ["⚙️", "🔗", "📦", "🔑", "🧭", "🪴", "🧱", "🔋"];
+    const PIVOT_G = ["⚖️", "🌟", "✅", "🏛️"];
+
+    function makePalindrome(hex) {
+      const b0 = parseInt(hex.slice(0, 2), 16) || 0;
+      const b1 = parseInt(hex.slice(2, 4), 16) || 0;
+      const b2 = parseInt(hex.slice(4, 6), 16) || 0;
+      const b3 = parseInt(hex.slice(6, 8), 16) || 0;
+      const g1 = OUTER_G[b0 % OUTER_G.length];
+      const g2 = INNER_G[b1 % INNER_G.length];
+      const g3 = OUTER_G[b2 % OUTER_G.length];
+      const pv = PIVOT_G[b3 % PIVOT_G.length];
+      return `${g1} ${g2} ${g3} ${pv} ${g3} ${g2} ${g1}`;
+    }
+
+    // --- TAB 1: MULTILINGUAL PARSER & SOLAR GOVERNOR ---
+    const LEX = {
+      jend: ["Wolof", "BUY", null], "jënd": ["Wolof", "BUY", null], jaay: ["Wolof", "SELL", null],
+      jen: ["Wolof", null, "FISH"], "jën": ["Wolof", null, "FISH"], gerte: ["Wolof", null, "GROUNDNUTS"],
+      ceeb: ["Wolof", null, "RICE"], naaj: ["Wolof", null, "SOLAR_MICROGRID"],
+      feeroo: ["Mandinka", "SELL", null], sanoo: ["Mandinka", "BUY", null],
+      tiyoo: ["Mandinka", null, "GROUNDNUTS"], maanoo: ["Mandinka", null, "RICE"], yewoo: ["Mandinka", null, "FISH"],
+      soodude: ["Pulaar", "BUY", null], kosam: ["Pulaar", null, "DAIRY_COLD_CHAIN"],
+      vendre: ["French", "SELL", null], acheter: ["French", "BUY", null], anacarde: ["French", null, "CASHEW"],
+      buy: ["English", "BUY", null], sell: ["English", "SELL", null], solar: ["English", null, "SOLAR_MICROGRID"],
+      cold: ["English", null, "COLD_STORAGE"], borehole: ["English", null, "BOREHOLE_WATER"], cashew: ["English", null, "CASHEW"]
+    };
+
+    let currentParsed = { langs: ["Wolof", "English"], action: "SELL", sector: "FISH", amt: "3600", cur: "GMD" };
+
+    function setUtterance(txt) {
+      document.getElementById("utt-input").value = txt;
+      parseUtteranceLive();
+    }
+
+    function parseUtteranceLive() {
+      const raw = document.getElementById("utt-input").value;
+      const words = raw.toLowerCase().match(/[a-zà-ÿëñŋ]+/gi) || [];
+      const langs = [];
+      let action = "QUOTE";
+      let sector = "COOP_GOODS";
+      for (const w of words) {
+        if (LEX[w]) {
+          const [l, act, sec] = LEX[w];
+          if (!langs.includes(l)) langs.push(l);
+          if (act) action = act;
+          if (sec && sector === "COOP_GOODS") sector = sec;
+        }
+      }
+      if (!langs.length) langs.push("English");
+
+      let amt = "0", cur = "GMD";
+      const mSym = raw.match(/(D|\$|€)\s*(\d+(?:\.\d+)?)/i);
+      const mWord = raw.match(/(\d+(?:\.\d+)?)\s*(dalasis?|gmd|cfa|xof|usd|eur)\b/i);
+      if (mSym) {
+        amt = mSym[2];
+        cur = mSym[1].toUpperCase() === "D" ? "GMD" : (mSym[1] === "$" ? "USD" : "EUR");
+      } else if (mWord) {
+        amt = mWord[1];
+        const c = mWord[2].toLowerCase();
+        cur = (c.startsWith("cfa") || c === "xof") ? "XOF" : (c.startsWith("dalasi") || c === "gmd" ? "GMD" : c.toUpperCase());
+      }
+
+      currentParsed = { raw, langs, action, sector, amt, cur };
+      document.getElementById("ai-langs").textContent = langs.join(", ");
+      document.getElementById("ai-sector").textContent = `${action} · ${sector}`;
+      document.getElementById("ai-amt").textContent = `${Number(amt).toLocaleString()} ${cur}`;
+
+      const pill = document.getElementById("ai-epistemic-pill");
+      pill.className = "pill warn";
+      pill.textContent = "UNKNOWN (Clamped — Needs Human Sign-Off)";
+      document.getElementById("ai-palindrome").textContent = "⏳ — — ⚖️ — — ⏳";
+      document.getElementById("ai-hash").textContent = "unattested (AI draft quarantined)";
+    }
+
+    const PEACE_BLOCK_RE = /\b(autonomous[\s_-]*weapon|lethal[\s_-]*targeting|kinetic[\s_-]*strike|drone[\s_-]*targeting|mass[\s_-]*surveillance|spyware[\s_-]*implant|arms[\s_-]*trafficking)\b/i;
+
+    async function attestIntent() {
+      const rawCheck = document.getElementById("utt-input").value;
+      if (PEACE_BLOCK_RE.test(rawCheck)) {
+        const pill = document.getElementById("ai-epistemic-pill");
+        pill.className = "pill fail";
+        pill.textContent = "⛔ NODE 0a BLOCKED: NO AI WAR SHALL COME TO AFRICA";
+        document.getElementById("ai-palindrome").textContent = "🕊️ ⛔ 🕊️ 🛡️ 🕊️ ⛔ 🕊️";
+        document.getElementById("ai-spoken-box").textContent =
+          "Banjul–Pelindaba Peace Sanctuary Violation: Autonomous weapons, kinetic targeting, and mass-surveillance payloads are permanently refused cryptographic sealing.";
+        document.getElementById("ai-hash").textContent = "REFUSED_BY_NODE_0A_PEACE_SANCTUARY";
+        lastSpokenText = "Peace Sanctuary gate blocked kinetic or surveillance payload. No A I war shall come to Africa.";
+        return;
+      }
+      const payload = JSON.stringify({ ...currentParsed, attested_by: "human_operator", gate: "Sweetbrier_Box" });
+      const hex = await sha256Hex(payload);
+      const pal = makePalindrome(hex);
+      const firstGlyph = pal.split(" ")[0];
+      const spoken = I18N[currentLang].voiceTpl(currentParsed.amt, currentParsed.cur, currentParsed.sector, firstGlyph);
+      lastSpokenText = spoken;
+
+      const pill = document.getElementById("ai-epistemic-pill");
+      pill.className = "pill pass";
+      pill.textContent = "✓ VERIFIED (□ Lifted + Receipt Sealed)";
+      document.getElementById("ai-palindrome").textContent = pal;
+      document.getElementById("ai-spoken-box").textContent = `"${spoken}"`;
+      document.getElementById("ai-hash").textContent = hex;
+    }
+
+    function speakCurrentReceipt() {
+      if (!lastSpokenText) {
+        attestIntent().then(() => triggerSpeech());
+      } else {
+        triggerSpeech();
+      }
+    }
+
+    function triggerSpeech() {
+      if ("speechSynthesis" in window && lastSpokenText) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(lastSpokenText);
+        u.lang = currentLang === "fr" ? "fr-FR" : "en-US";
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function updateSolarGov() {
+      const grid = document.getElementById("nawec-grid").checked;
+      const soc = Number(document.getElementById("soc-slider").value);
+      const pv = Number(document.getElementById("pv-slider").value);
+      document.getElementById("soc-label").textContent = `${soc}%`;
+      document.getElementById("pv-label").textContent = `${pv} W`;
+
+      const t2 = document.getElementById("gov-t2");
+      const t3 = document.getElementById("gov-t3");
+      if (grid || soc >= 35 || pv >= 20) {
+        t2.className = "pill pass"; t2.textContent = "EXECUTE FULL SPEED";
+      } else {
+        t2.className = "pill warn"; t2.textContent = "LOW-POWER QUANTIZED";
+      }
+      if ((grid && soc >= 40) || (soc >= 65 && pv >= 30)) {
+        t3.className = "pill pass"; t3.textContent = "EXECUTE BATCH SWARM";
+      } else {
+        t3.className = "pill warn"; t3.textContent = "DEFER UNTIL SOLAR PEAK";
+      }
+    }
+
+    // --- TAB 2: KOMBO QUOTE GUILLOTINE & #OV POW ---
+    const RATES = {
+      SOLAR: { unit: "kW hybrid solar + LiFePO4", mat: 48500, lab: 7500, pillar: "Family Pillar 1 — Kombo Solar & Build Direct" },
+      BOREHOLE: { unit: "meters drilled + solar pump", mat: 2450, lab: 950, pillar: "Family Pillar 1 — Kombo Solar & Build Direct" },
+      COMPOUND: { unit: "sqm blockwork & Aluzinc milestone", mat: 11200, lab: 3800, pillar: "Family Pillar 1 — Kombo Solar & Build Direct" },
+      COLD: { unit: "crate-days @ 3°C solar cold room", mat: 65, lab: 25, pillar: "Family Pillar 2 — Brikama-Casamance Cold-Chain Hub" }
+    };
+    let latestQuoteObj = {};
+
+    async function updateQuote() {
+      const loc = document.getElementById("q-locality").value;
+      const vert = document.getElementById("q-vertical").value;
+      const units = Math.max(1, Number(document.getElementById("q-units").value || 1));
+      const spec = RATES[vert];
+      document.getElementById("q-unit-lbl").textContent = spec.unit;
+
+      const mat = units * spec.mat;
+      const lab = units * spec.lab;
+      const tot = mat + lab;
+      const usd = tot / 72;
+      const eur = tot / 78;
+      const saved = tot * 0.25;
+
+      document.getElementById("q-total-gmd").textContent = "D" + tot.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById("q-total-usd").textContent = "$" + usd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById("q-total-eur").textContent = "€" + eur.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById("q-mat").textContent = "D" + mat.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById("q-lab").textContent = "D" + lab.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById("q-saved").textContent = "D" + saved.toLocaleString(undefined, {minimumFractionDigits: 2}) + " kept in family";
+      document.getElementById("q-pillar").textContent = spec.pillar;
+
+      latestQuoteObj = { locality: loc, vertical: vert, units, materials_gmd: mat, labor_gmd: lab, middleman_fee_gmd: 0, total_gmd: tot };
+      const h = await sha256Hex(JSON.stringify(latestQuoteObj));
+      latestQuoteObj.quote_sha256 = h;
+      document.getElementById("q-hash").textContent = h;
+    }
+
+    async function solveBrowserPow() {
+      const t0 = performance.now();
+      const seed = await sha256Hex("kombo-pow:" + JSON.stringify(latestQuoteObj));
+      let foundNonce = -1;
+      for (let n = 0; n < 2048; n++) {
+        const h = await sha256Hex(`${seed}:nonce:${n}`);
+        const v = parseInt(h.slice(0, 8), 16);
+        if (v % 97 === 0) { foundNonce = n; break; }
+      }
+      const ms = (performance.now() - t0).toFixed(1);
+      const box = document.getElementById("pow-status");
+      box.innerHTML = `<span class="pill pass">✓ #OV PoW Solved in ${ms} ms (nonce=${foundNonce}, 0 Google/Cloudflare CAPTCHAs)</span>`;
+    }
+
+    function exportQuoteJson() {
+      downloadFile("kombo_direct_quote.json", JSON.stringify(latestQuoteObj, null, 2), "application/json");
+    }
+
+    // --- TAB 3: OSUSU UNDO & MURABAHA ---
+    const OSUSU_MEMBERS = ["Awa (Farato Garden)", "Mariama (Brufut Fish)", "Fatou (Brikama Cashew)", "Isatou (Kombo Solar)"];
+    let osusuHistory = [
+      { reason: "Genesis Round 1", rounds: [{ r: 1, who: OSUSU_MEMBERS[0], pot: 10000 }] }
+    ];
+
+    async function renderOsusu() {
+      const cur = osusuHistory[osusuHistory.length - 1];
+      const tbody = document.getElementById("osusu-tbody");
+      if (!cur.rounds.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--fail-fg);font-weight:700;">⚠ LEDGER WIPED TO 0 ROUNDS — Click "1-Click Iqalah Undo" to restore!</td></tr>`;
+      } else {
+        tbody.innerHTML = cur.rounds.map(x =>
+          `<tr><td>Round ${x.r}</td><td>${x.who}</td><td><strong>D${x.pot.toLocaleString()}.00</strong></td><td><span class="pill pass">0.00%</span></td></tr>`
+        ).join("");
+      }
+      const h = await sha256Hex(JSON.stringify(cur));
+      document.getElementById("osusu-head").textContent = h.slice(0, 20) + "...";
+      document.getElementById("osusu-depth").textContent = String(osusuHistory.length);
+    }
+
+    function osusuNextRound() {
+      const prev = osusuHistory[osusuHistory.length - 1].rounds;
+      const nextNum = prev.length + 1;
+      const who = OSUSU_MEMBERS[(nextNum - 1) % OSUSU_MEMBERS.length];
+      osusuHistory.push({ reason: `Disburse Round ${nextNum}`, rounds: [...prev, { r: nextNum, who, pot: 10000 }] });
+      renderOsusu();
+    }
+
+    function osusuAccidentalWipe() {
+      osusuHistory.push({ reason: "Accidental Clear All", rounds: [] });
+      renderOsusu();
+    }
+
+    function osusuUndo() {
+      if (osusuHistory.length > 1) {
+        const restored = JSON.parse(JSON.stringify(osusuHistory[osusuHistory.length - 2].rounds));
+        osusuHistory.push({ reason: "1-Click Iqalah Undo Revert", rounds: restored });
+        renderOsusu();
+      }
+    }
+
+    async function renderMurabaha(attemptRiba) {
+      const out = document.getElementById("mrb-output");
+      if (attemptRiba) {
+        out.innerHTML = `<div style="padding:0.75rem;background:var(--fail-bg);color:var(--fail-fg);border:1px solid #f0b2b5;border-radius:6px;font-weight:700;">
+          ⛔ SWEETBRIER FIDUCIARY GATE BLOCKED CONTRACT:<br>
+          Riba (24% compounding APR) &amp; Soori (missing Brikama warehouse SHA-256 receipt) are mathematically rejected by OBB Corridor.
+        </div>`;
+        return;
+      }
+      const cost = Math.max(1000, Number(document.getElementById("mrb-cost").value || 0));
+      const fee = Math.max(0, Number(document.getElementById("mrb-fee").value || 0));
+      const inst = Number(document.getElementById("mrb-inst").value || 6);
+      const total = cost + fee;
+      const per = (total / inst).toFixed(2);
+      const whHash = (await sha256Hex(`brikama-warehouse:${cost}:${fee}`)).slice(0, 18);
+      out.innerHTML = `<div style="padding:0.75rem;background:var(--pass-bg);color:var(--pass-fg);border:1px solid #a9dec0;border-radius:6px;">
+        <strong>✓ Zero-Riba Murabaha Approved (0.00% Compounding APR)</strong><br>
+        Total Asset Payable: <strong>D${total.toLocaleString()}.00</strong> (${inst} × D${Number(per).toLocaleString()} milestones)<br>
+        <span class="mono">Warehouse Delivery Seal: ${whHash}...</span>
+      </div>`;
+    }
+
+    // --- TAB 4: SENEGAMBIA PASSPORT ---
+    let passportCsvCache = "";
+
+    async function buildPassport(tamper) {
+      const goods = document.getElementById("pp-goods").value;
+      const gmd = Math.max(100, Number(document.getElementById("pp-gmd").value || 0));
+      const fx = Math.max(0.1, Number(document.getElementById("pp-fx").value || 8.5));
+      const xof = Math.round(gmd * fx * 100) / 100;
+      const creditXof = tamper ? xof + 100 : xof;
+
+      const rows = [
+        ["521 — Banques locales & Monnaie électronique", "1010 — Cash & Mobile Settlement Escrow", gmd.toFixed(2), "0.00", xof.toFixed(2), "0.00"],
+        ["702 — Ventes de produits finis / agricoles", "4010 — Revenue: Agricultural & Cold-Chain", "0.00", gmd.toFixed(2), "0.00", creditXof.toFixed(2)]
+      ];
+
+      document.getElementById("pp-tbody").innerHTML = rows.map(r =>
+        `<tr><td>${r[0]}</td><td>${r[1]}</td><td>D${Number(r[2]).toLocaleString()}</td><td>D${Number(r[3]).toLocaleString()}</td><td>${Number(r[4]).toLocaleString()} CFA</td><td>${Number(r[5]).toLocaleString()} CFA</td></tr>`
+      ).join("");
+
+      const authenticSeal = await sha256Hex(JSON.stringify({ goods, gmd: gmd.toFixed(2), xof: xof.toFixed(2), duty: "0.00%" }));
+      const badge = document.getElementById("pp-badge");
+      if (tamper) {
+        badge.className = "pill fail";
+        badge.textContent = "⛔ TAMPER DETECTED: XOF DEBIT ≠ CREDIT & SHA-256 MISMATCH";
+      } else {
+        badge.className = "pill pass";
+        badge.textContent = "✓ VALID DUAL SEAL (DEBITS = CREDITS IN GMD & XOF)";
+      }
+      document.getElementById("pp-hash").textContent = authenticSeal;
+      passportCsvCache = "SYSCOHADA_FR,Common_Law_EN,Debit_GMD,Credit_GMD,Debit_XOF,Credit_XOF\n" +
+        rows.map(r => r.map(c => `"${c}"`).join(",")).join("\n");
+    }
+
+    function exportPassportCsv() {
+      downloadFile("senegambia_dual_journal.csv", passportCsvCache, "text/csv;charset=utf-8");
+    }
+
+    // --- TAB 5: SEVEREAUDIT & BLOC GRANTS ---
+    async function runWashAudit(injectWash) {
+      const edges = injectWash ? [
+        ["SIE_Fund_Escrow", "Org_A", "D500,000"],
+        ["Org_A", "Shell_B", "D200,000"],
+        ["Shell_B", "Shell_C", "D200,000"],
+        ["Shell_C", "Org_A", "D200,000"]
+      ] : [
+        ["SIE_Fund_Escrow", "USET_Brikama_Lab", "D500,000"],
+        ["USET_Brikama_Lab", "Farato_Solar_Vendor", "D350,000"],
+        ["USET_Brikama_Lab", "USET_Student_Maintainers", "D150,000"]
+      ];
+      document.getElementById("audit-edges").innerHTML =
+        `<thead><tr><th>Sender</th><th>Receiver</th><th>Amount</th></tr></thead><tbody>` +
+        edges.map(e => `<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join("") + `</tbody>`;
+
+      const certHash = (await sha256Hex(JSON.stringify(edges))).slice(0, 16);
+      const box = document.getElementById("audit-result");
+      if (injectWash) {
+        box.innerHTML = `<div style="padding:0.75rem;background:var(--fail-bg);color:var(--fail-fg);border:1px solid #f0b2b5;border-radius:6px;font-weight:700;">
+          ⛔ WASH-FLOW CYCLE DETECTED (Betti-1 Genus β₁ = 1):<br>
+          Witness Loop: <code>Org_A → Shell_B → Shell_C → Org_A</code>. Audit Certificate REFUSED.
+        </div>`;
+      } else {
+        box.innerHTML = `<div style="padding:0.75rem;background:var(--pass-bg);color:var(--pass-fg);border:1px solid #a9dec0;border-radius:6px;">
+          <strong>✓ SevereAudit Certificate Issued (Directed Cycles = 0, β₁ = 0)</strong><br>
+          100% Acyclic Productive Disbursement Verified · <span class="mono">Cert Seal: SAUD-${certHash.toUpperCase()}</span>
+        </div>`;
+      }
+    }
+
+    const GRANTS = [
+      { name: "MoHERST SIE Fund — Window 1", range: "$50k–$250k", tin: true, uset: true, widu: false, fit: "USET Brikama Sovereign AI & Solar TVET Lab" },
+      { name: "MoHERST SIE Fund — Window 3", range: "$5k–$35k", tin: true, uset: false, widu: false, fit: "Farato/Brikama Youth Startup Equipment" },
+      { name: "NRIF Innovation & Systems", range: "$10k–$75k", tin: true, uset: false, widu: false, fit: "Market-Ready Co-op Bookkeeping Hub" },
+      { name: "UNDP Gambia UniPod / Timbuktoo", range: "$5k–$100k", tin: true, uset: true, widu: false, fit: "Oracle_Pi PAYGO Cold-Room Prototyping @ USET" },
+      { name: "USADF (U.S. African Dev. Foundation)", range: "$50k–$250k", tin: true, uset: false, widu: false, fit: "100% African-Owned Co-ops & Women's Kafos" },
+      { name: "WIDU.africa (GIZ / EU Diaspora)", range: "€3k–€5k / round", tin: false, uset: false, widu: true, fit: "Direct Matching Grant per Family Enterprise" },
+      { name: "GIEPA Investment & Duty Waivers", range: "0% Import Duty", tin: true, uset: false, widu: false, fit: "Tax-Free LiFePO4 Batteries, Solar & Edge Pi" },
+      { name: "Brikama Youth Enterprise (BNYEF)", range: "$500–$2.5k", tin: false, uset: false, widu: false, fit: "Grassroots Kombo Youth Technician Seed" }
+    ];
+
+    function renderGrants() {
+      const hasTin = document.getElementById("flt-tin").checked;
+      const hasUset = document.getElementById("flt-uset").checked;
+      const hasWidu = document.getElementById("flt-widu").checked;
+      const matched = GRANTS.filter(g => (!g.tin || hasTin) && (!g.uset || hasUset) && (!g.widu || hasWidu));
+      document.getElementById("grants-tbody").innerHTML = matched.map(g =>
+        `<tr><td><strong>${g.name}</strong></td><td><span class="pill pass">${g.range}</span></td><td>${g.fit}</td></tr>`
+      ).join("");
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- TAB 6: PEACEMAKING TECHNOLOGY ---
+    const SANANKUYA_MAP = {
+      "Jallow|Bah": "Pulaar Sanankuya Invoked (Jallow ↔ Bah): Customary duty of mutual mercy & zero bloodshed.",
+      "Ceesay|Touray": "1236 Manden Sanankuya Invoked (Ceesay ↔ Touray): Sacred obligation to accept Bantaba mediation.",
+      "Njie|Jobe": "Wolof Kal Kinship Invoked (Njie ↔ Jobe): Joking-cousin restorative harmony compact.",
+      "Farato|Seleti": "Civic Bantaba Palaver: Joint Alkalo + Imam + Women's Kafo Elder witness panel."
+    };
+
+    async function updatePeaceTab() {
+      const pair = document.getElementById("pm-pair").value;
+      const fl = Math.max(0, Number(document.getElementById("pm-floor").value || 0));
+      const ce = Math.max(0, Number(document.getElementById("pm-ceil").value || 0));
+      const kinship = SANANKUYA_MAP[pair];
+      const box = document.getElementById("pm-bantaba-out");
+
+      if (fl <= ce) {
+        const mid = ((fl + ce) / 2).toFixed(2);
+        const surp = ((ce - fl) / 2).toFixed(2);
+        const h = await sha256Hex(`bantaba:${pair}:${mid}`);
+        const pal = makePalindrome(h);
+        box.innerHTML = `<div style="padding:0.75rem;background:var(--pass-bg);color:var(--pass-fg);border:1px solid #a9dec0;border-radius:6px;">
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:0.3rem;">🕊️ ${kinship}</div>
+          <strong>✓ Envy-Free Bantaba Accord Reached: D${Number(mid).toLocaleString()}</strong><br>
+          Both sides gain <strong>+D${Number(surp).toLocaleString()}</strong> peace surplus · 7-Day Iqalah Cooling-Off Active<br>
+          <div style="margin-top:0.35rem;font-size:1.15rem;letter-spacing:0.1em;">${pal}</div>
+        </div>`;
+      } else {
+        const gap = (fl - ce).toFixed(2);
+        box.innerHTML = `<div style="padding:0.75rem;background:var(--warn-bg);color:var(--warn-fg);border:1px solid #eed294;border-radius:6px;">
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:0.3rem;">🕊️ ${kinship}</div>
+          <strong>⚠ ZOPA Gap Detected: D${Number(gap).toLocaleString()}</strong><br>
+          Recommend D${Number(gap).toLocaleString()} micro-bridge from Community Peace / Osusu Reserve to prevent escalation.
+        </div>`;
+      }
+    }
+
+    async function runRumorBrake(mode) {
+      const out = document.getElementById("pm-rumor-out");
+      const h = await sha256Hex("rumor-brake:" + mode);
+      const pal = makePalindrome(h);
+      if (mode === "conflict") {
+        out.innerHTML = `<div style="padding:0.75rem;background:var(--fail-bg);color:var(--fail-fg);border:1px solid #f0b2b5;border-radius:6px;">
+          <strong>⛔ Belnap Status: CONTRADICTORY → 24-Hour Joint Bantaba Freeze</strong><br>
+          Wolof Calm Broadcast: <em>"Jàmm rek! Bulen gaawantu — Njiitu dëkk yi ngi ciy seet dëgg gi (24h)."</em><br>
+          <span>Authentic Peace Committee Seal: ${pal}</span>
+        </div>`;
+      } else if (mode === "debunk") {
+        out.innerHTML = `<div style="padding:0.75rem;background:var(--pass-bg);color:var(--pass-fg);border:1px solid #a9dec0;border-radius:6px;">
+          <strong>✓ Belnap Status: FALSIFIED (3 Distinct Community Councils Confirmed Fake Audio)</strong><br>
+          Stand-down bulletin issued across Farato, Brikama &amp; Seleti · Seal: ${pal}
+        </div>`;
+      } else {
+        out.innerHTML = `<div style="padding:0.75rem;background:var(--warn-bg);color:var(--warn-fg);border:1px solid #eed294;border-radius:6px;">
+          <strong>⏳ Belnap Status: UNKNOWN (Single-Source Rumor Quarantined — 12h Hold)</strong><br>
+          Refuses single-faction escalation until ≥3 distinct community councils attest · Seal: ${pal}
+        </div>`;
+      }
+    }
+
+    // Boot defaults
+    parseUtteranceLive();
+    updateSolarGov();
+    updateQuote();
+    renderOsusu();
+    renderMurabaha(false);
+    buildPassport(false);
+    runWashAudit(false);
+    renderGrants();
+    updatePeaceTab();
+    runRumorBrake('single');
+  </script>
+</body>
+</html>

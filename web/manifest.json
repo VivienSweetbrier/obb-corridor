@@ -1,0 +1,10 @@
+{
+  "name": "OBB Corridor — African Intelligence & The Black AI Bloc",
+  "short_name": "OBB Corridor",
+  "description": "Offline-first Sovereign African Intelligence (AI) calculator, Senegambia GMD<->XOF trade passport, Osusu Undo, and SevereAudit verifier.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1b16",
+  "theme_color": "#c9972b",
+  "license": "AGPL-3.0-or-later"
+}
